@@ -329,6 +329,117 @@ footer a:hover{color:#fff}
   }
 }
 
+/* =========================================
+   SPECIAL OFFER BOOKING CARD
+   ========================================= */
+.special-offer-card{
+  display:grid;
+  grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);
+  overflow:hidden;
+  border-radius:26px;
+  background:var(--surface);
+  border:1px solid var(--line);
+  box-shadow:0 24px 60px rgba(15,43,78,.12);
+}
+.special-offer-media{
+  background:linear-gradient(155deg,#071b31,#0e2d52);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:24px;
+}
+.special-offer-media img{
+  width:100%;
+  height:auto;
+  aspect-ratio:3/2;
+  object-fit:contain;
+  border-radius:16px;
+  box-shadow:0 14px 36px rgba(0,0,0,.32);
+}
+.special-offer-body{
+  padding:36px 38px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+.special-offer-body h2{
+  font-size:clamp(1.65rem,2.6vw,2.25rem);
+  margin-bottom:12px;
+}
+.special-offer-desc{
+  color:var(--muted);
+  font-size:1rem;
+  margin-bottom:20px;
+}
+.special-offer-route{
+  padding:14px 16px;
+  border-radius:14px;
+  background:#eef6ff;
+  border:1px solid #d7e7ff;
+  margin-bottom:20px;
+}
+.special-offer-route span{
+  display:block;
+  font-size:.72rem;
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:.1em;
+  color:var(--primary);
+  margin-bottom:4px;
+}
+.special-offer-route strong{
+  display:block;
+  font-size:.98rem;
+  color:var(--ink);
+}
+.special-offer-info{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+  margin-bottom:26px;
+}
+.special-offer-actions{
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.special-offer-actions .btn{
+  flex:1 1 190px;
+}
+@media(max-width:900px){
+  .special-offer-card{
+    grid-template-columns:1fr;
+    border-radius:22px;
+  }
+  .special-offer-media{
+    padding:0;
+    background:#071b31;
+  }
+  .special-offer-media img{
+    border-radius:0;
+    box-shadow:none;
+  }
+  .special-offer-body{
+    padding:26px 22px;
+  }
+}
+@media(max-width:560px){
+  .special-offer-body{
+    padding:22px 18px;
+  }
+  .special-offer-info{
+    grid-template-columns:1fr;
+  }
+  .special-offer-actions{
+    flex-direction:column;
+    align-items:stretch;
+  }
+  .special-offer-actions .btn{
+    width:100%;
+    flex:none;
+  }
+}
+
 
 
 

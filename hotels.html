@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Madurai Hotel Booking | Madurai Travelss — Madurai travel packages, taxi and hotel enquiry services.">
-<title>Madurai Hotel Booking | Madurai Travelss</title>
+<meta name="description" content="Special Offer — Madurai to Sabarimala Special Trip | Madurai Travelss pilgrimage travel package and booking enquiry.">
+<title>Special Offer | Madurai Travelss</title>
 <link rel="stylesheet" href="css/style.css">
 <link rel="icon" type="image/webp" href="assets/images/mdu-logo2.webp?v=2">
 </head>
@@ -17,7 +17,7 @@
       <a href="index.html">Home</a>
       <a href="packages.html">Packages</a>
       <a href="taxi.html">Taxi</a>
-      <a href="hotels.html">Hotels</a>
+      <a href="hotels.html">Special Offer</a>
       <a href="about.html">About</a>
     </nav>
     <div class="nav-cta"><button class="btn btn-whatsapp btn-small" data-general-whatsapp>WhatsApp</button></div>
@@ -26,31 +26,44 @@
 </header>
 
 <main>
-<section class="page-hero"><div class="container"><span class="eyebrow">Hotel booking</span><h1>Stay comfortably in Madurai.</h1><p class="lead">Browse our starter hotel listings and ask about room availability, pricing and booking details on WhatsApp.</p></div></section>
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow">Exclusive Pilgrimage Offer</span>
+    <h1>SPECIAL OFFER</h1>
+    <p class="lead">Discover our exclusive Madurai to Sabarimala pilgrimage travel offer.</p>
+  </div>
+</section>
 <section class="section">
   <div class="container">
-    <div class="notice" style="margin-bottom:28px">These two hotel listings are placeholders. Replace them with the client's real partner hotel details before launch.</div>
-    <div id="hotel-grid" class="grid grid-2"></div>
+    <article class="special-offer-card card reveal visible">
+      <div class="special-offer-media">
+        <img src="assets/images/mdu-trlcv4.webp" alt="Madurai to Sabarimala Special Offer promotional banner — Madurai Travelss">
+      </div>
+      <div class="special-offer-body">
+        <span class="eyebrow">Pilgrimage Special</span>
+        <h2>Madurai to Sabarimala Special Trip</h2>
+        <p class="special-offer-desc">Experience a comfortable and memorable pilgrimage journey with Madurai Travelss.</p>
+        <div class="special-offer-route">
+          <span>Route</span>
+          <strong>Madurai → Kumily → Pamba → Sabarimala → Madurai</strong>
+        </div>
+        <div class="special-offer-info">
+          <div class="info-item"><span>Pickup Location</span><strong>Madurai</strong></div>
+          <div class="info-item"><span>Destination</span><strong>Sabarimala</strong></div>
+          <div class="info-item"><span>Route</span><strong>Madurai – Kumily – Pamba – Sabarimala</strong></div>
+          <div class="info-item"><span>Vehicle</span><strong>Contact for details</strong></div>
+          <div class="info-item"><span>Travel Duration</span><strong>Contact for details</strong></div>
+          <div class="info-item"><span>Pricing</span><strong>Contact for Best Offer</strong></div>
+        </div>
+        <div class="special-offer-actions">
+          <button type="button" class="btn btn-whatsapp" id="special-offer-wa">Book via WhatsApp</button>
+          <a class="btn btn-primary" id="special-offer-call" href="tel:+919498040182">Call Now</a>
+        </div>
+      </div>
+    </article>
   </div>
 </section>
 </main>
-<script>
-document.addEventListener("DOMContentLoaded", () => {
-  const grid = document.querySelector("#hotel-grid");
-  grid.innerHTML = HOTELS.map(h => `
-    <article class="package-card card reveal">
-      <div class="package-image"><img src="${h.image}" alt="${h.name}" loading="lazy"></div>
-      <div class="package-body">
-        <h3>${h.name}</h3>
-        <div class="package-meta"><span>📍 ${h.location}</span><strong>${h.room}</strong></div>
-        <p>${h.description}</p>
-        <ul class="check-list">${h.facilities.map(x => `<li>${x}</li>`).join("")}</ul>
-        <button class="btn btn-whatsapp" onclick='hotelWhatsApp(${JSON.stringify(h).replace(/'/g,"&#39;")})'>Enquire About This Hotel</button>
-      </div>
-    </article>`).join("");
-  setTimeout(() => document.querySelectorAll(".reveal").forEach(el => el.classList.add("visible")), 50);
-});
-</script>
 
 
 <footer>
@@ -65,7 +78,7 @@ document.addEventListener("DOMContentLoaded", () => {
         <ul class="footer-links">
           <li><a href="packages.html">Tour Packages</a></li>
           <li><a href="index.html#services">Services</a></li>
-          <li><a href="hotels.html">Hotels</a></li>
+          <li><a href="hotels.html">Special Offer</a></li>
           <li><a href="taxi.html">Taxi Service</a></li>
         </ul>
       </div>
@@ -95,6 +108,23 @@ document.addEventListener("DOMContentLoaded", () => {
 <a class="floating-wa" href="#" aria-label="Chat on WhatsApp" data-general-whatsapp>◉</a>
 <script src="js/data.js"></script>
 <script src="js/main.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const waBtn = document.querySelector("#special-offer-wa");
+  if (waBtn) {
+    waBtn.addEventListener("click", () => {
+      openWhatsApp(
+        "Hello Madurai Travelss, I am interested in the Madurai to Sabarimala Special Offer trip. Please share the available dates, pricing, vehicle details and booking information."
+      );
+    });
+  }
+
+  const callLink = document.querySelector("#special-offer-call");
+  if (callLink && typeof SITE_CONFIG !== "undefined" && SITE_CONFIG.phone) {
+    callLink.href = `tel:${String(SITE_CONFIG.phone).replace(/[^+\d]/g, "")}`;
+  }
+});
+</script>
 
 </body>
 </html>
